@@ -1181,6 +1181,7 @@ jobs:
           fi
           sed -i 's/check_defconfig//' "$COMMON_ROOT/build.config.gki" || true
 
+                    echo "CONFIG_RUST=n" >> "$DEFCONFIG_PATH"
       - name: 编译内核
         shell: bash
         run: |
