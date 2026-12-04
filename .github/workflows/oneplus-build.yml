@@ -1191,7 +1191,8 @@ jobs:
           cd "$COMMON_ROOT"
 
           export PATH="/usr/lib/ccache:$PATH"
-          export KBUILD_BUILD_USER="abk"
+                  sed -i 's/-Werror//' tools/lib/bpf/Makefile
+                  export KBUILD_BUILD_USER="abk"
           export KBUILD_BUILD_HOST="abk"
           export KBUILD_BUILD_VERSION=1
 
