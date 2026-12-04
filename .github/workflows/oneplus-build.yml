@@ -1193,6 +1193,13 @@ jobs:
 
           export PATH="/usr/lib/ccache:$PATH"
                   sed -i 's/-Werror//' tools/lib/bpf/Makefile
+          # ABK: SUSFS-for-OKI 的 fs/exec.c 钩子用 #ifndef KSU_NO_PREINIT 包裹,
+          # 但 KSU 自身的 Makefile 只把该宏加给 drivers/kernelsu,不含 fs/exec.c,
+          # 于是链接期报 undefined symbol: ksu_setup_preinit_file /
+          # ksu_preinit_handle_post_execveat。这里给 fs/ 补上同名宏,
+          # 让 exec.c 走 no-preinit 路径(与 KSU 关闭 preinit 时的行为一致)。
+          grep -q 'ABK: KSU_NO_PREINIT' fs/Makefile 2>/dev/null || \
+            printf '\n# ABK: KSU_NO_PREINIT\nccflags-y += -DKSU_NO_PREINIT\n' >> fs/Makefile
                   export KBUILD_BUILD_USER="abk"
           export KBUILD_BUILD_HOST="abk"
           export KBUILD_BUILD_VERSION=1
